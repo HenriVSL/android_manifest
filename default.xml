@@ -1,17 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  LieppOS supplemental Android manifest.
-  This is not a complete Android platform manifest. Active projects follow
-  their reviewed main branches under the owner-directed main-only workflow.
-  Initialization-only repositories remain excluded; see pending-projects.md.
+  LieppOS supplemental Android manifest (HenriVSL fork).
+  Not a complete Android platform manifest: use it as a local manifest on top
+  of a LineageOS 24.0 checkout, e.g.
+
+    repo init -u https://github.com/LineageOS/android.git -b lineage-24.0
+              (with the git-lfs option)
+    save this file as .repo/local_manifests/lieppos.xml
+    repo sync
+
+  vendor/ulefone/gq5012bf1 carries only generated extract-utils configuration;
+  its proprietary/ payload and the stock prebuilt images (factory/) are
+  extracted locally from a stock dump, see the device tree README.
 -->
 <manifest>
-  <remote name="lieppos" fetch="ssh://git@github.com/LieppOS" />
-  <default revision="main" remote="lieppos" sync-j="4" />
+  <remote name="henrivsl" fetch="https://github.com/HenriVSL" />
+  <default revision="main" remote="henrivsl" sync-j="4" />
 
   <project
       path="device/ulefone/gq5012bf1"
       name="android_device_ulefone_gq5012bf1"
+      revision="main" />
+
+  <project
+      path="vendor/ulefone/gq5012bf1"
+      name="android_vendor_ulefone_gq5012bf1"
       revision="main" />
 
   <project
