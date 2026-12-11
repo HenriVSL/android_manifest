@@ -12,23 +12,26 @@
   vendor/ulefone/gq5012bf1 carries only generated extract-utils configuration;
   its proprietary/ payload and the stock prebuilt images (factory/) are
   extracted locally from a stock dump, see the device tree README.
+  No <default> element: the LineageOS manifest already defines one, and repo
+  rejects a second.
 -->
 <manifest>
   <remote name="henrivsl" fetch="https://github.com/HenriVSL" />
-  <default revision="main" remote="henrivsl" sync-j="4" />
-
   <project
       path="device/ulefone/gq5012bf1"
       name="android_device_ulefone_gq5012bf1"
+      remote="henrivsl"
       revision="main" />
 
   <project
       path="vendor/ulefone/gq5012bf1"
       name="android_vendor_ulefone_gq5012bf1"
+      remote="henrivsl"
       revision="main" />
 
   <project
       path="vendor/lieppos"
       name="android_vendor_lieppos"
+      remote="henrivsl"
       revision="main" />
 </manifest>
