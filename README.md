@@ -39,6 +39,14 @@ establish a successful combined ROM build. Select an upstream platform manifest
 and record every resolved project SHA when performing an actual reproducible
 build. Do not sync an unrestricted platform tree merely to validate these edits.
 
+## Optional: Google apps (`gapps.xml`)
+
+`gapps.xml` adds MindTheGapps at `vendor/gapps` (GitLab, Android 17 branch
+`cinnamonbun`, pinned to a tested commit). Only the `LIEPPOS_FLAVOR=gapps`
+build needs it; the other flavors build without it. It is about 1.6 GiB of
+Git LFS objects. Save it next to `default.xml` in `.repo/local_manifests/`,
+then `repo sync vendor/gapps`.
+
 ## Historical inputs and incomplete projects
 
 - `publication-candidate.xml` remains **inactive**. Its C48 commit pins are kept
